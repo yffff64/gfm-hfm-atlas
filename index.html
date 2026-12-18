@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GFM / HFM 研习室 · 图基础模型与超图基础模型从零开始</title>
+  <meta name="description" content="图基础模型（GFM）与超图基础模型（HFM）从零开始的自学网站：18 章 72 张知识卡、10 个互动实验、公式速查、自测题库、20 篇论文路线与术语表。" />
+  <meta name="theme-color" content="#102827" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <!-- 左侧导航 -->
+  <aside class="sidebar" id="sidebar" aria-label="课程导航">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+          <circle cx="6" cy="6" r="2.3"/><circle cx="18" cy="7" r="2.3"/><circle cx="12" cy="13" r="2.6"/><circle cx="6" cy="18" r="2.1"/><circle cx="18.5" cy="17.5" r="2.1"/>
+          <path d="M8.1 7.1 9.8 11.1M15.9 7.8 14 11.2M10.3 15.1 7.7 16.7M14.2 14.7 16.6 16.2M8.2 6.3l7.5.4M7.8 18.2l8.6-.5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>GFM / HFM 研习室</strong>
+        <span>Math Atlas · Zero to One</span>
+      </span>
+    </a>
+
+    <div class="side-progress">
+      <div class="side-progress-head"><span>学习进度</span><strong id="sideProgressText">0 / 72 节</strong></div>
+      <div class="pbar"><span id="sideProgressBar" style="width:0%"></span></div>
+    </div>
+
+    <button class="sidebar-search" id="searchBtnSide" type="button" aria-label="打开搜索">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>搜索知识点…</span>
+      <kbd>/</kbd>
+    </button>
+
+    <nav id="chapterNav"></nav>
+
+    <div class="sidebar-footer">
+      <strong>本地优先 · 离线可用</strong><br />
+      进度保存在浏览器本地；公式由随仓库分发的 KaTeX 渲染。
+    </div>
+  </aside>
+  <div id="backdrop"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="topbar-title" id="topbarTitle">学习总览</div>
+      <div class="topbar-actions">
+        <button class="icon-btn search-trigger" id="searchBtn" type="button" aria-label="搜索（快捷键 /）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>搜索</span>
+          <kbd>/</kbd>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色模式"></button>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <noscript>
+        <div class="empty">本网站需要启用 JavaScript 才能渲染课程内容与互动实验。</div>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <div>内容基于《图基础模型与超图基础模型入门教程》整理 · 学习工具参照 math-atlas-bnu 的交互思路独立实现</div>
+      <div><span>KaTeX 本地渲染</span>·<span>无外部 CDN 依赖</span>·<span>MIT License</span>·<span>可部署 GitHub Pages</span></div>
+    </footer>
+  </div>
+
+  <!-- 搜索弹窗 -->
+  <div class="search-modal" id="searchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="全站搜索">
+    <div class="search-panel">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="搜索章节、知识卡、公式、术语、论文或互动实验…" autocomplete="off" spellcheck="false" />
+        <button class="search-close" id="searchClose" type="button">Esc 关闭</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="assets/data-math.js"></script>
+  <script defer src="assets/data-cs.js"></script>
+  <script defer src="assets/data-extra.js"></script>
+  <script defer src="assets/labs.js"></script>
+  <script defer src="assets/app.js"></script>
+</body>
+</html>
