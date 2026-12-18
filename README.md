@@ -1,5 +1,7 @@
 # GFM / HFM 研习室（gfm-hfm-atlas）
 
+**在线访问**：<https://yffff64.github.io/gfm-hfm-atlas/>
+
 一个**无需构建、离线可用、可直接部署到 GitHub Pages** 的静态学习网站，把《图基础模型与超图基础模型入门教程》（154 页）拆成 18 章、72 张知识卡、10 个互动实验、33 条公式、35 道自测题、20 篇论文路线和 30 条术语。
 
 交互设计参考 [math-atlas-bnu](https://github.com/suyuyao2005-create/math-atlas-bnu) 的学习地图思路，但内容、数据、界面和实现全部独立编写；没有照搬参考站源码，也不依赖 React、Vinext、Cloudflare Workers 或任何后端服务。
